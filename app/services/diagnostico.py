@@ -1,6 +1,6 @@
 """Serviços de lógica de negócio para diagnóstico e feedback personalizado."""
 
-from typing import List, Optional
+from typing import List
 
 
 def calcular_media_foco(niveis_foco: List[int]) -> float:
