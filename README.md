@@ -61,10 +61,14 @@ Acesse a API em **http://localhost:8000**.
 ### 🐳 Rodando com Docker
 
 ```bash
-# Construir a imagem
+# 1. Clone o repositório
+git clone https://github.com/JadsonLago/teste-tecnico-python-backend.git
+cd teste-tecnico-python-backend
+
+# 2. Construir a imagem
 docker build -t api-performance-log .
 
-# Executar o container
+# 2. Executar o container
 docker run -p 8000:8000 api-performance-log
 ```
 
