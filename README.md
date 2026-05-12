@@ -1,50 +1,211 @@
-# 🚀 Desafio Técnico: API de Foco e Produtividade
+# 🚀 API Performance Log — Foco e Produtividade
 
-O objetivo deste teste é criar o backend de um **"Log de Performance"**. Em vez de apenas registrar tarefas, queremos entender o **estado de fluxo** do desenvolvedor ou estudante durante suas atividades.
+> Entenda seu estado de **flow** e transforme sua produtividade com diagnósticos inteligentes.
 
-## 📅 Regras de Entrega
-
-* Prazo: O projeto deve ser entregue até a próxima segunda-feira.
-* Uso de IA: O uso de ferramentas de Inteligência Artificial (ChatGPT, GitHub Copilot, etc.) é permitido.
-* Transparência: Caso utilize IA, você deve commitar os artefatos gerados junto ao repositório. Queremos entender como você utiliza essas ferramentas para acelerar seu fluxo de trabalho.
-* Faça o **fork desse projeto** e me avise quando terminar o [wouerner](https://www.linkedin.com/in/wouerner/) no linkedin. (necessario para pode acompanhar pelo github quem participou)
-
-## 📝 O Contexto
-Muitas vezes trabalhamos muito, mas produzimos pouco. Você deve construir uma API simples que ajude o usuário a registrar seu nível de produtividade e, ao final, entregue um **diagnóstico inteligente** de como foi o seu período de trabalho.
-
-## 🛠 Requisitos Técnicos
-*   **Linguagem:** Python 3.x.
-*   **Framework:** À sua escolha (FastAPI, Flask, Django, etc).
-*   **Armazenamento:** Pode ser em memória (dicionários/listas) ou SQLite para simplicidade.
-*   **Diferencial:** Código limpo, bem comentado e presença de um `README.md` explicando como rodar o projeto.
+Esta API foi criada para ajudar desenvolvedores e estudantes a **registrarem seu nível de foco** durante sessões de trabalho e, ao final, receberem um **diagnóstico personalizado** sobre seu desempenho. Em vez de apenas listar tarefas, o foco está em entender **como você trabalha**.
 
 ---
 
-## 🛣 Os Endpoints
+## ✨ Funcionalidades
 
-### 1. `POST /registro-foco`
-O usuário deve enviar os dados de um bloco de trabalho recém-encerrado.
+- **📝 Registro de Sessões de Foco** — Registre blocos de trabalho com nível de foco, tempo, comentários e categoria.
+- **📊 Diagnóstico Inteligente** — Receba feedback automático baseado na sua média de foco e tempo total dedicado.
+- **🏷️ Categorias Personalizadas** — Organize suas sessões por tipo (coding, reunião, estudo, etc.).
+- **🔍 Validação Robusta** — Garantia de que os dados inseridos seguem as regras de negócio (ex: nível de foco entre 1 e 5).
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+| Tecnologia | Versão | Propósito |
+|---|---|---|
+| **Python** | 3.11+ | Linguagem base do projeto |
+| **FastAPI** | — | Framework web moderno e performático |
+| **Pydantic** | v2 | Validação de dados e schemas |
+| **Pytest** | — | Testes automatizados |
+| **Docker** | — | Containerização e deploy |
+| **Uvicorn** | — | Servidor ASGI para execução |
+
+---
+
+## 📦 Como Executar
+
+### 🔧 Pré-requisitos
+
+- Python 3.11 ou superior instalado
+- (Opcional) Docker instalado
+
+### ▶️ Rodando Localmente com Uvicorn
+
+```bash
+# 1. Clone o repositório
+git clone https://github.com/JadsonLago/teste-tecnico-python-backend.git
+cd teste-tecnico-python-backend
+
+# 2. Crie e ative um ambiente virtual
+python -m venv venv
+# Windows:
+venv\Scripts\activate
+# Linux/Mac:
+# source venv/bin/activate
+
+# 3. Instale as dependências
+pip install -r requirements.txt
+
+# 4. Inicie o servidor
+uvicorn app.main:app --reload
+```
+
+Acesse a API em **http://localhost:8000**.
+
+### 🐳 Rodando com Docker
+
+```bash
+# Construir a imagem
+docker build -t api-performance-log .
+
+# Executar o container
+docker run -p 8000:8000 api-performance-log
+```
+
+Acesse a API em **http://localhost:8000**.
+
+### 🧪 Executando os Testes
+
+```bash
+# Com ambiente virtual ativado
+pytest -v
+
+# Com Docker (executa os testes dentro do container)
+docker build -t api-performance-log --target test .
+# ou diretamente:
+docker run --rm api-performance-log pytest -v
+```
+
+---
+
+## 📖 Documentação da API (Swagger)
+
+Com o servidor rodando, acesse a documentação interativa em:
+
+👉 **http://localhost:8000/docs**
+
+Lá você pode testar todos os endpoints diretamente pelo navegador.
+
+---
+
+## 🛣️ Endpoints
+
+### `POST /registro-foco`
+
+Registra uma sessão de trabalho.
 
 **Campos obrigatórios:**
-*   `nivel_foco`: Um valor inteiro de **1 a 5** (onde 1 é "muito distraído" e 5 é "estado de flow").
-*   `tempo_minutos`: Um inteiro representando quanto tempo durou a sessão.
-*   `comentario`: Uma string descrevendo o que foi feito ou o que causou distração.
 
-> **💡 Dica de Criatividade:** Sinta-se à vontade para adicionar campos extras, como `categoria` (coding, reunião, estudo), `data` ou `tags`.
+| Campo | Tipo | Descrição |
+|---|---|---|
+| `nivel_foco` | `int` (1–5) | Nível de foco da sessão |
+| `tempo_minutos` | `int` | Duração da sessão em minutos |
+| `comentario` | `string` | Descrição do que foi feito |
 
-### 2. `GET /diagnostico-produtividade`
-Este endpoint deve retornar um resumo inteligente baseado em todos os registros salvos.
+**Campos opcionais:**
 
-**O que deve retornar (JSON):**
-*   **Média do nível de foco:** A média aritmética de todos os registros.
-*   **Tempo total focado:** A soma de todos os minutos registrados.
-*   **Lógica Criativa (Diferencial):** Uma "mensagem de feedback" automática baseada nos dados analisados.
-    *   *Exemplo:* Se a média de foco for `< 3`, sugerir "Pausas mais longas e menos notificações". Se for `> 4`, "Você está em uma maratona produtiva de alto nível!".
+| Campo | Tipo | Descrição |
+|---|---|---|
+| `categoria` | `string` | Categoria da sessão (ex: `coding`, `reunião`, `estudo`) |
+
+**Exemplo de requisição:**
+
+```json
+{
+  "nivel_foco": 4,
+  "tempo_minutos": 60,
+  "comentario": "Implementei a lógica de diagnóstico",
+  "categoria": "coding"
+}
+```
+
+### `GET /diagnostico-produtividade`
+
+Retorna um diagnóstico completo baseado em todos os registros armazenados.
+
+**Exemplo de resposta:**
+
+```json
+{
+  "total_registros": 5,
+  "media_foco": 3.8,
+  "total_minutos": 240,
+  "categoria_mais_frequente": "coding",
+  "diagnostico": "Seu nível de foco está dentro do esperado. Com pequenos ajustes na rotina, você pode alcançar um desempenho ainda melhor. Continue assim!"
+}
+```
 
 ---
 
-## 📊 O que será avaliado
-1.  **Organização do Código:** Estrutura de pastas e legibilidade.
-2.  **Manipulação de Dados:** Como você lida com tipos, cálculos e persistência.
-3.  **Tratamento de Erros:** Respostas adequadas para entradas inválidas (ex: nível de foco fora do range 1-5).
-4.  **Criatividade:** Pequenos detalhes que tornam a API mais útil para o usuário final.
+## 🧠 Decisões de Engenharia
+
+### ✅ Validação Estrita com Pydantic
+
+O campo `nivel_foco` é validado com um **`field_validator`** personalizado que garante que o valor esteja **estritamente entre 1 e 5**. Qualquer valor fora desse range retorna automaticamente um erro `422 Unprocessable Entity` com uma mensagem clara. Isso evita que dados inconsistentes poluam a base e garante que os cálculos de diagnóstico sejam sempre precisos.
+
+```python
+@field_validator("nivel_foco")
+@classmethod
+def validar_nivel_foco(cls, v: int) -> int:
+    if v < 1 or v > 5:
+        raise ValueError("nivel_foco deve estar entre 1 e 5")
+    return v
+```
+
+### 🧩 Modularização dos Serviços
+
+A lógica de negócio foi separada em **módulos independentes** dentro de `app/services/`:
+
+- **`diagnostico.py`** — Contém `calcular_media_foco()` e `gerar_feedback_diagnostico()`, funções puras e testáveis isoladamente.
+- **`schemas/registro_foco.py`** — Define os modelos Pydantic com validações embutidas.
+
+Essa separação permite:
+- Testes unitários focados sem dependência do framework web.
+- Reutilização das funções em outros contextos (CLI, scripts, etc.).
+- Manutenção simplificada — cada módulo tem uma responsabilidade única.
+
+### 🏷️ Campos Extras e Diagnósticos Inteligentes
+
+Além dos campos obrigatórios, adicionamos:
+
+- **`categoria`** — Permite ao usuário classificar suas sessões (coding, reunião, estudo), enriquecendo a análise.
+- **`categoria_mais_frequente`** — O diagnóstico retorna qual categoria foi mais praticada, dando visibilidade sobre onde o tempo está sendo investido.
+- **Feedback contextual em 3 níveis** — A mensagem de diagnóstico se adapta à média:
+  - `Média < 3` → Sugestão de pausas e redução de notificações.
+  - `3 ≤ Média ≤ 4` → Desempenho moderado com incentivo a pequenos ajustes.
+  - `Média > 4` → Parabéns pelo alto nível de produtividade.
+
+---
+
+## 📁 Estrutura do Projeto
+
+```
+teste-tecnico-python-backend/
+├── app/
+│   ├── __init__.py
+│   ├── main.py              # Configuração FastAPI e rotas
+│   ├── schemas/
+│   │   ├── __init__.py
+│   │   └── registro_foco.py # Modelos Pydantic com validações
+│   └── services/
+│       ├── __init__.py
+│       └── diagnostico.py   # Lógica de negócio (média e feedback)
+├── tests/
+│   ├── __init__.py
+│   └── test_api.py          # Testes automatizados com pytest
+├── Dockerfile               # Containerização da aplicação
+├── requirements.txt         # Dependências do projeto
+└── README.md                # Documentação (você está aqui)
+```
+
+---
+
+## 📄 Licença
+
+Projeto desenvolvido como parte de um desafio técnico. Sinta-se à vontade para explorar, usar e adaptar.
