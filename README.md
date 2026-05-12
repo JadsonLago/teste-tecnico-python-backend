@@ -68,8 +68,8 @@ cd teste-tecnico-python-backend
 # 2. Construir a imagem
 docker build -t api-performance-log .
 
-# 2. Executar o container
-docker run -p 8000:8000 api-performance-log
+# 3. Executar o container
+docker run -d -p 8000:8000 --name api-performance-log api-performance-log
 ```
 
 Acesse a API em **http://localhost:8000**.
